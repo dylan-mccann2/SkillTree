@@ -2,9 +2,13 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  modules: ['@nuxtjs/supabase', '@nuxtjs/tailwindcss'],
+  supabase: {
+    redirect: false,
+  },
   runtimeConfig: {
     openaiApiKey: process.env.OPENAI_API_KEY || '',
     supabaseUrl: process.env.SUPABASE_URL || '',
-    supabaseServiceKey: process.env.SUPABASE_SERVICE_KEY || ''
+    supabaseSecretKey: process.env.SUPABASE_SECRET_KEY || ''
   }
 })

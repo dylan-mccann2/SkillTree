@@ -26,7 +26,7 @@ Create a `.env` file in the project root:
 ```
 OPENAI_API_KEY=your_openai_api_key
 SUPABASE_URL=your_supabase_project_url
-SUPABASE_SERVICE_KEY=your_supabase_service_role_key
+SUPABASE_SECRET_KEY=your_supabase_service_role_key
 ```
 
 ## Development

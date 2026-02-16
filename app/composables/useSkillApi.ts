@@ -7,23 +7,23 @@ export const useSkillApi = () => {
     })
   }
 
-  const createSkill = async (skill: { title: string; description: string; userId: string }): Promise<Skill> => {
+  const createSkill = async (skill: {
+    user_id: string
+    parent_id: string | null
+    title: string
+    description?: string
+    color?: string
+  }): Promise<Skill> => {
     return await $fetch<Skill>('/api/skills', {
       method: 'POST',
       body: skill
     })
   }
 
-  const toggleStep = async (_skillId: string, stepId: string): Promise<void> => {
-    await $fetch(`/api/steps/${stepId}/toggle`, {
-      method: 'PATCH'
-    })
-  }
-
-  const updateSkillStatus = async (skillId: string, status: string): Promise<void> => {
-    await $fetch(`/api/skills/${skillId}/status`, {
+  const updateSkill = async (skillId: string, updates: Partial<Pick<Skill, 'title' | 'description' | 'color' | 'unlocked' | 'sort_order'>>): Promise<Skill> => {
+    return await $fetch<Skill>(`/api/skills/${skillId}`, {
       method: 'PATCH',
-      body: { status }
+      body: updates
     })
   }
 
@@ -33,5 +33,5 @@ export const useSkillApi = () => {
     })
   }
 
-  return { getSkills, createSkill, toggleStep, updateSkillStatus, deleteSkill }
+  return { getSkills, createSkill, updateSkill, deleteSkill }
 }

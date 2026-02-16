@@ -1,11 +1,11 @@
 import { createClient } from '@supabase/supabase-js'
 
 export const useSupabase = () => {
-  const { supabaseUrl, supabaseServiceKey } = useRuntimeConfig()
+  const { supabaseUrl, supabaseSecretKey } = useRuntimeConfig()
 
-  if (!supabaseUrl || !supabaseServiceKey) {
+  if (!supabaseUrl || !supabaseSecretKey) {
     throw createError({ statusCode: 500, statusMessage: 'Supabase is not configured' })
   }
 
-  return createClient(supabaseUrl, supabaseServiceKey)
+  return createClient(supabaseUrl, supabaseSecretKey)
 }
